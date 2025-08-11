@@ -16,7 +16,6 @@ val jvmOptions = Seq(
   "-Dotel.traces.exporter=logging",
   "-Dotel.metrics.exporter=none",
   "-Dotel.logs.exporter=logging",
-  "-Dotel.java.global-autoconfigure.enabled=true",
   "-Dcats.effect.trackFiberContext=true"
 )
 
@@ -35,5 +34,6 @@ val manual = project
   .settings(
     libraryDependencies ++= dependencies,
     fork := true,
-    javaOptions ++= jvmOptions
+    javaOptions ++= jvmOptions,
+    javaOptions += "-Dotel.java.global-autoconfigure.enabled=true"
   )

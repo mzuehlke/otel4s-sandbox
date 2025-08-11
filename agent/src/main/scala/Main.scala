@@ -11,14 +11,12 @@ import scala.concurrent.duration.*
 object Main extends IOApp.Simple:
   def run: IO[Unit] =
     given LocalProvider[IO, Context] = IOLocalContextStorage.localProvider[IO]
-    OtelJava
-      .autoConfigured[IO]()
-      .use: otelJava =>
-        for
-          given Tracer[IO] <- otelJava.tracerProvider.get("sandbox-manual")
-          result           <- program()
-          _                <- IO.sleep(2.seconds)
-        yield result
+    for
+      otelJava         <- OtelJava.global[IO]
+      given Tracer[IO] <- otelJava.tracerProvider.get("sandbox-manual")
+      result           <- program()
+      _                <- IO.sleep(2.seconds)
+    yield result
 
   def program()(using tracer: Tracer[IO]): IO[Unit] =
     tracer

@@ -3,13 +3,14 @@ import cats.effect.*
 import org.typelevel.otel4s.Attribute
 import org.typelevel.otel4s.context.LocalProvider
 import org.typelevel.otel4s.oteljava.OtelJava
-import org.typelevel.otel4s.oteljava.context.Context
+import org.typelevel.otel4s.oteljava.context.{Context, IOLocalContextStorage}
 import org.typelevel.otel4s.trace.Tracer
 
 import scala.concurrent.duration.*
 
 object Agent extends IOApp.Simple:
   def run: IO[Unit] =
+    given LocalProvider[IO, Context] = IOLocalContextStorage.localProvider[IO]
     for
       otelJava         <- OtelJava.global[IO]
       given Tracer[IO] <- otelJava.tracerProvider.get("sandbox-manual")

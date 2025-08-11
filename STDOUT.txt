@@ -1,0 +1,20 @@
+sbt:otel4s-sandbox> manual/run
+[info] running (fork) Main
+[info] LOG: span SpanContext{traceId=4ad35e2867e824f0b23416c93d62aeb7, spanId=a17c4fd7406b50ac, traceFlags=01, traceState=TraceState{entries={}}, remote=false, valid=true}
+[info] LOG: tracer.currentSpanContext Some(SpanContext{traceId=4ad35e2867e824f0b23416c93d62aeb7, spanId=a17c4fd7406b50ac, traceFlags=01, traceState=TraceState{entries={}}, remote=false, valid=true})
+[error] Aug. 11, 2025 11:04:41 VORM. io.opentelemetry.exporter.logging.LoggingSpanExporter export
+[error] INFORMATION: 'main-span' : 4ad35e2867e824f0b23416c93d62aeb7 a17c4fd7406b50ac INTERNAL [tracer: sandbox-manual:] AttributesMap{data={atrt=}, capacity=128, totalAddedValues=1}
+[success] Total time: 3 s, completed 11.08.2025, 11:04:43
+sbt:otel4s-sandbox>
+--------------------------------
+sbt:otel4s-sandbox> agent/run
+[info] running (fork) Main
+[otel.javaagent 2025-08-11 11:04:48:176 +0200] [main] INFO io.opentelemetry.javaagent.tooling.VersionLogger - opentelemetry-javaagent - version: otel4s-0.0.2-otel-2.18.1
+IOLocalContextStorage: agent-provided IOLocal is detected
+LOG: span SpanContext{traceId=725d05dd99b0d2ed3921d693c6a8fa63, spanId=4d062f62e799a22a, traceFlags=01, traceState=TraceState{entries={}}, remote=false, valid=true}
+LOG: tracer.currentSpanContext None
+2025-08-11T09:04:50.488Z INFO ''main-span' : 725d05dd99b0d2ed3921d693c6a8fa63 4d062f62e799a22a INTERNAL [tracer: sandbox-manual:] AttributesMap{data={atrt=}, capacity=128, totalAddedValues=1}' : 00000000000000000000000000000000 0000000000000000 [scopeInfo: io.opentelemetry.exporter.logging.LoggingSpanExporter:] {}
+Aug. 11, 2025 11:04:50 VORM. io.opentelemetry.exporter.logging.LoggingSpanExporter export
+INFORMATION: 'main-span' : 725d05dd99b0d2ed3921d693c6a8fa63 4d062f62e799a22a INTERNAL [tracer: sandbox-manual:] AttributesMap{data={atrt=}, capacity=128, totalAddedValues=1}
+[success] Total time: 5 s, completed 11.08.2025, 11:04:52
+sbt:otel4s-sandbox>
